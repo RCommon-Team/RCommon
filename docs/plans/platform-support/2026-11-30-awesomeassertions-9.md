@@ -1,6 +1,6 @@
 # AwesomeAssertions 9 Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [x]`) syntax for tracking.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Every test project uses AwesomeAssertions 9.x and its `AwesomeAssertions` namespace. No behavior change, no lost tests.
 
@@ -50,4 +50,4 @@
 ## Task 4: Close out
 
 - [x] Update the Jira line in the spec to record the waiver.
-- [ ] Push the branch and give the user the PR link and description (no `gh` CLI).
+- [x] Push the branch and give the user the PR link and description (no `gh` CLI).
