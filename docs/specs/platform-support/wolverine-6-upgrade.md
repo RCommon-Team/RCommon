@@ -1,6 +1,6 @@
 # WolverineFx 6 Upgrade
 
-Status: draft, 2026-11-24. Jira: not yet linked.
+Status: implemented 2026-11-30 (WolverineFx 6.66.1). Jira: waived (infrastructure code; roadmap is outside LeadVenture).
 
 ## Overview
 
@@ -56,7 +56,20 @@ No new surface. License confirmed MIT.
 
 No target. Generated-code and startup behavior changes are noted if observed.
 
+## Findings
+
+- **Runtime compilation reaches consumers.** WolverineFx 6 no longer ships Roslyn code generation in the core package. Starting a host with the default `TypeLoadMode.Dynamic` fails with "no IAssemblyGenerator (Roslyn) is registered". `RCommon.Wolverine` now references `WolverineFx.RuntimeCompilation` 6.66.1 (MIT, `JasperFx.RuntimeCompiler` 5.1.0 and Microsoft.CodeAnalysis 5.0.0), which registers itself, so consumers need no extra package. Consumers who pre-generate code with `TypeLoadMode.Static` are unaffected at runtime.
+- **Service-location default and Newtonsoft are host-level.** RCommon only touches `WolverineOptions` in `WolverineOutboxBuilder`; the host owns `UseWolverine`. No RCommon test failed under the new `NotAllowed` default. These are documented in the website Wolverine pages rather than handled in code.
+- **EF Core 11 / net11 works.** WolverineFx 6.66.1 ships net10.0 and net9.0 assets only, but runs on net11.0 against EF Core 11 and Npgsql 11. The 5.x `NpgsqlConnectionStringBuilder.Multiplexing` break is gone, so the net11 skip on the coordination spike tests is removed and all three pass.
+- **No public RCommon API change.** Consumer fluent-verb configuration code is unchanged. The one visible change is the new transitive package.
+
+## Verification
+
+- Unit tests: 6854 total, 0 failed, 20 skipped, per-assembly counts identical to the pre-upgrade baseline on net10.0 and net11.0.
+- Examples: 35/35.
+- `RCommon.IntegrationTests`: 12/12 on net10.0 and 12/12 on net11.0 (previously 9 passed and 3 skipped on net11.0).
+- `dotnet list package --vulnerable --include-transitive`: clean.
+
 ## Open Questions
 
-- Which of the Wolverine 6 breaking changes actually reach RCommon consumers? The list in the design was inferred; confirm against upstream release notes first.
-- Does the EF Core integration work on EF Core 11 / net11?
+- None for this stage. Two `RCommon.Amazon.S3Objects.Tests` metadata tests fail locally against LocalStack (unrelated to Wolverine); check CI on `localstack:3` and handle in the AWSSDK.S3 stage if they reproduce.

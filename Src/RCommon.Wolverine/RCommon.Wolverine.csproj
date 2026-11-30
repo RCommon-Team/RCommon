@@ -19,7 +19,8 @@
   </PropertyGroup>
 
 	<ItemGroup>
-		<PackageReference Include="WolverineFx" Version="5.39.1" />
+		<PackageReference Include="WolverineFx" Version="6.66.1" />
+		<PackageReference Include="WolverineFx.RuntimeCompilation" Version="6.66.1" />
 	</ItemGroup>
 
   <ItemGroup>

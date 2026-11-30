@@ -15,7 +15,7 @@
 
     <!-- Wolverine PostgreSQL durable message store (PersistMessagesWithPostgresql lives here; it is
          NOT a transitive dependency of WolverineFx.EntityFrameworkCore, which only brings WolverineFx.RDBMS). -->
-    <PackageReference Include="WolverineFx.Postgresql" Version="5.39.1" />
+    <PackageReference Include="WolverineFx.Postgresql" Version="6.66.1" />
 
     <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="$(MicrosoftPackagesVersion)" />
     <PackageReference Include="Microsoft.Extensions.Hosting" Version="$(MicrosoftPackagesVersion)" />

@@ -23,6 +23,15 @@ builder.Host.UseWolverine(opts =>
 });
 ```
 
+:::note Wolverine 6 defaults
+`RCommon.Wolverine` references `WolverineFx.RuntimeCompilation`, so Wolverine's default dynamic code generation works without extra packages. If you pre-generate handler code and run with `TypeLoadMode.Static`, the compiler is not used at runtime.
+
+Two Wolverine 6 changes apply to the host you configure with `UseWolverine()`, not to RCommon:
+
+- Service location is no longer allowed by default. RCommon's handler bridge is unaffected, but your own Wolverine handlers that resolve services from the container directly need `opts.RestoreV5Defaults()` or an explicit service-location policy.
+- Newtonsoft.Json serialization moved to the `WolverineFx.Newtonsoft` package. Add it if you configure Newtonsoft.
+:::
+
 ## Configuration
 
 Use `WithEventHandling<WolverineEventHandlingBuilder>` on the RCommon builder:
