@@ -1,0 +1,15 @@
+{
+  "platformOptions": {
+    "Coverlet": {
+      "format": "cobertura",
+      "include": "[RCommon.*]*",
+      "exclude": "[*.Tests]*,[RCommon.TestBase.*]*,[*]*.Fakers.*,[*]*.TestHelpers.*",
+      "excludeByAttribute": "Obsolete,GeneratedCodeAttribute,CompilerGeneratedAttribute",
+      "singleHit": false,
+      "useSourceLink": true,
+      "includeTestAssembly": false,
+      "skipAutoProps": true,
+      "deterministicReport": true
+    }
+  }
+}

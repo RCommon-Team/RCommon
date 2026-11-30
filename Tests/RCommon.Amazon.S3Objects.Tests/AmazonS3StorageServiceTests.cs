@@ -25,12 +25,12 @@ public class AmazonS3StorageServiceTests : IAsyncLifetime
         _testBucket = $"test-{Guid.NewGuid():N}";
     }
 
-    public async Task InitializeAsync()
+    public async ValueTask InitializeAsync()
     {
         await _service.CreateContainerAsync(_testBucket);
     }
 
-    public async Task DisposeAsync()
+    public async ValueTask DisposeAsync()
     {
         try
         {

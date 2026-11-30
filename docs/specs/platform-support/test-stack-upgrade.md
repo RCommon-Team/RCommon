@@ -58,7 +58,18 @@ No new surface. Tooling dependencies only.
 
 Test-suite wall-clock should not materially regress. No fixed target.
 
+## Go/No-Go Result
+
+Checked on `RCommon.Json.Tests` with xunit.v3 4.0.3 before the bulk conversion.
+
+- **VSTest mode: no-go.** On SDK 10 and SDK 11, `dotnet test` with xunit.v3 fails with "Testing with VSTest target is no longer supported by Microsoft.Testing.Platform on .NET 10 SDK and later". xunit.v3 is built on Microsoft Testing Platform (MTP) and the SDK no longer bridges it to VSTest.
+- **MTP mode: go.** The fallback works on both SDKs (SDK 11 for net10.0 and net11.0; SDK 10 for net10.0):
+  - Opt-in is a root `global.json` with `"test": { "runner": "Microsoft.Testing.Platform" }`. The syntax becomes `dotnet test --solution X` / `--project X`.
+  - Test projects are executables (`OutputType` Exe), set once in `Tests/Directory.Build.props`.
+  - The integration filter becomes `--filter-not-trait "Category=Integration"` (unit) and `--filter-trait "Category=Integration"` (integration).
+  - `coverlet.collector` / `coverlet.msbuild` and `Tests/coverage.runsettings` are VSTest-based and are replaced by `coverlet.mtp` (MIT) configured in `Tests/testconfig.json` with the same values (`--coverlet` enables it). Output is `coverage.cobertura.<timestamp>.xml` under the results directory, so the reportgenerator glob changes to `coverage.cobertura*.xml`.
+  - 35 tests discovered and passed on every framework, equal to the pre-migration count.
+
 ## Open Questions
 
-- Does the xunit v3 VSTest bridge support the current filter and XPlat coverage commands on SDK 11? Fallback changes CI commands.
 - Are the 10 Examples test projects expected to stay on xunit alongside the library tests, or can they be handled separately? Assumed: same PR.

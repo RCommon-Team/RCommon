@@ -7,4 +7,4 @@ using Xunit;
 // options mid-test, so a subsequent property read rebuilds defaults and a configured value (e.g. a
 // custom Role) reverts to the default claim URI. Serialize the assembly's tests to make the shared
 // static state deterministic.
-[assembly: CollectionBehavior(DisableTestParallelization = true)]
+[assembly: Xunit.v3.Parallelization(Mode = Xunit.Sdk.ParallelMode.None)]

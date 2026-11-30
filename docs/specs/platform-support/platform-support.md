@@ -103,7 +103,7 @@ RCommon gains no new runtime dependencies. The external dependencies in play are
 
 - Is there an acceptable ceiling for CI duration with the doubled test matrix?
 - Do Wolverine's and MassTransit's EF Core integrations (built against EF Core 10) work with EF Core 11 on net11? Unknown until the first stage runs.
-- Does the xunit v3 VSTest bridge support the existing `--filter` and XPlat coverage commands on SDKs 10 and 11? If not, CI commands change.
+- Resolved: the VSTest bridge is not supported on SDK 10+; xunit v3 runs on Microsoft.Testing.Platform with new filter and coverage commands (see the Go/No-Go Result in the test-stack-upgrade spec).
 - `localstack/localstack:3` license and AWSSDK.S3 4 compatibility are unverified.
 - `LocalStorage 2.1.0` license is unverifiable from its nuspec.
 - Several breaking-change notes (SqlClient 7, nunit 5, MinVer 8, AWSSDK.S3 4) were inferred and must be confirmed against release notes during implementation.

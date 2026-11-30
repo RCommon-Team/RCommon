@@ -20,12 +20,12 @@ public class AzureBlobStorageServiceTests : IAsyncLifetime
         _testContainer = $"test-{Guid.NewGuid():N}";
     }
 
-    public async Task InitializeAsync()
+    public async ValueTask InitializeAsync()
     {
         await _service.CreateContainerAsync(_testContainer);
     }
 
-    public async Task DisposeAsync()
+    public async ValueTask DisposeAsync()
     {
         try { await _service.DeleteContainerAsync(_testContainer); } catch { }
     }
