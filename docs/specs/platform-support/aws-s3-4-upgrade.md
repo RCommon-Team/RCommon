@@ -1,6 +1,6 @@
 # AWSSDK.S3 4 Upgrade
 
-Status: draft, 2026-11-24. Jira: not yet linked.
+Status: implemented 2026-11-30 (AWSSDK.S3 4.1.3). Jira: waived (infrastructure code; roadmap is outside LeadVenture).
 
 ## Overview
 
@@ -55,7 +55,13 @@ No new surface. The SDK handles credentials as before. License unchanged (Apache
 
 No change expected.
 
+## Findings
+
+- SDK 4 response properties are nullable. The only affected call site was the list-paging loop (`IsTruncated` is now `bool?`); it stops on `null`, which is the same as `false`. No public RCommon signature changed.
+- SDK 4 sends and validates checksums by default (`WHEN_SUPPORTED`), which S3-compatible stores can reject. When a consumer sets `ServiceUrl` (MinIO, LocalStack, other S3-compatible stores), `AmazonS3ObjectsBuilder` now sets request and response checksums to `WHEN_REQUIRED`. Without a `ServiceUrl` (real AWS) the SDK defaults are untouched. Both paths are covered by unit tests, and the behavior is documented in `blob-storage/s3.mdx`.
+- The LocalStack image stays at `3`; no image change was needed.
+- Pre-existing, not caused by this stage: two `RCommon.Amazon.S3Objects.Tests` metadata tests fail against LocalStack 3 on SDK 3.7.410.7 and 4.1.3 alike (`GetPropertiesAsync` returns keys with the `x-amz-meta-` prefix; the tests expect them unprefixed). Left for a separate fix.
+
 ## Open Questions
 
-- If LocalStack `3` is incompatible with SDK 4 defaults, what is the acceptable resolution: change the client's configuration, or change the test image? Decision required at that point.
-- The AWSSDK.S3 4 breaking-change list in the design was inferred; confirm against release notes.
+- Should the `x-amz-meta-` prefix mismatch be fixed in `GetPropertiesAsync` or in the tests? Out of scope here; track separately.

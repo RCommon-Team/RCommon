@@ -1,6 +1,6 @@
 # Swashbuckle 11 and OpenAPI 3
 
-Status: draft, 2026-11-24. Jira: not yet linked.
+Status: implemented 2026-11-30 (Swashbuckle.AspNetCore 11.0.1, Microsoft.OpenApi 3.11.0). Jira: waived (infrastructure code; roadmap is outside LeadVenture).
 
 ## Overview
 
@@ -56,7 +56,13 @@ Removes a known-vulnerable transitive dependency. No authentication or authoriza
 
 No change expected.
 
+## Findings
+
+- The two operation filters compiled unchanged against OpenAPI 3; no public signature changed.
+- Defect found and fixed: `AuthorizeCheckOperationFilter` built `new OpenApiSecuritySchemeReference("oauth2")` with no host document. OpenAPI.NET resolves references through the document at serialization, so the security requirement was emitted as an empty `{ }` (this was already the case on the previous stack). The filter now passes `context.Document`, and a serialization test asserts the `oauth2` requirement and its scopes appear in the OpenAPI 3.0 JSON. The 401/403 responses were never affected.
+- The same unbound-reference pattern in the `HR.LeaveManagement.API` example was fixed by using the document passed to the `AddSecurityRequirement` callback.
+- The Microsoft.OpenApi 2.7.5 CVE pin was removed from the library and test project; Swashbuckle 11 brings 3.11.0 transitively.
+
 ## Open Questions
 
-- Do any consumers depend on the public filter types directly, and therefore need a documented source-compatibility note?
-- Is a Swashbuckle 11 / OpenAPI 3 consumer requirement acceptable for a minor version, or does it need stronger wording in the migration note?
+- None. Consumers must be on Swashbuckle 11 / Microsoft.OpenApi 3 (documented in `security-web/authorization.mdx`, the package README, and the 3.3.0 changelog); this is a minor-version breaking change recorded under Breaking changes.

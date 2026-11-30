@@ -1,10 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
-    <PackageReference Include="Swashbuckle.AspNetCore.SwaggerGen" Version="10.1.7" />
-    <!-- Pin patched Microsoft.OpenApi (CVE-2026-49451, GHSA-v5pm-xwqc-g5wc); overrides the vulnerable
-         2.x pulled transitively by Swashbuckle 10.x. -->
-    <PackageReference Include="Microsoft.OpenApi" Version="2.7.5" />
+    <PackageReference Include="Swashbuckle.AspNetCore.SwaggerGen" Version="11.0.1" />
   </ItemGroup>
 
   <ItemGroup>

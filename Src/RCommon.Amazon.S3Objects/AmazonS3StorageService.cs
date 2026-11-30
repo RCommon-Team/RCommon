@@ -119,7 +119,7 @@ public class AmazonS3StorageService : IBlobStorageService
                 });
             }
             request.ContinuationToken = response.NextContinuationToken;
-        } while (response.IsTruncated);
+        } while (response.IsTruncated == true);
 
         return items;
     }
