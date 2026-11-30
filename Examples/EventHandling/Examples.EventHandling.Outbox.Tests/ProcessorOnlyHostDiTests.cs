@@ -23,6 +23,7 @@ namespace Examples.EventHandling.Outbox.Tests;
 ///      drop the event (the #15 failure mode, but reached via the processor-only registration path).
 /// Runs on the EF Core InMemory provider (fast lane).
 /// </summary>
+[Collection(OrderPlacedHandlerCollection.Name)]
 public class ProcessorOnlyHostDiTests
 {
     private static IServiceCollection BaseServices(string db, out IServiceCollection services)

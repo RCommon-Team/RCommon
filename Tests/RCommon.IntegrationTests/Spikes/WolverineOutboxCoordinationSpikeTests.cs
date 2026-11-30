@@ -13,7 +13,6 @@ using Wolverine;
 using Wolverine.EntityFrameworkCore;
 using Wolverine.Postgresql; // PersistMessagesWithPostgresql
 using Xunit;
-using Xunit.Abstractions;
 
 namespace RCommon.IntegrationTests.Spikes;
 

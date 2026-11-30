@@ -7,4 +7,4 @@ using Xunit;
 // instances concurrently on separate threads, racing on that same global mutable state -- observed as
 // deterministic "no such column"/"no such table" failures that disappear once parallelization is off.
 // Serialize the assembly's tests to make the shared static state deterministic.
-[assembly: CollectionBehavior(DisableTestParallelization = true)]
+[assembly: Xunit.v3.Parallelization(Mode = Xunit.Sdk.ParallelMode.None)]

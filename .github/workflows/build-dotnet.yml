@@ -44,19 +44,19 @@ jobs:
 
       - name: Run tests with coverage (exclude integration tests)
         run: |
-          dotnet test Src/RCommon.sln \
+          # xunit v3 runs on Microsoft.Testing.Platform (selected for `dotnet test` by global.json).
+          # Coverage comes from coverlet.mtp; its settings live in Tests/testconfig.json.
+          dotnet test --solution Src/RCommon.sln \
             --configuration Release \
             --no-build \
-            --verbosity normal \
-            --filter "Category!=Integration" \
-            --collect:"XPlat Code Coverage" \
-            --settings Tests/coverage.runsettings \
+            --filter-not-trait "Category=Integration" \
+            --coverlet \
             --results-directory Tests/TestResults
 
       - name: Generate coverage report
         run: |
           dotnet reportgenerator \
-            -reports:"Tests/TestResults/**/coverage.cobertura.xml" \
+            -reports:"Tests/TestResults/**/coverage.cobertura*.xml" \
             -targetdir:"Tests/TestResults/CoverageReport" \
             -reporttypes:"Cobertura;HtmlSummary"
 
@@ -191,21 +191,19 @@ jobs:
       # the 2 GiB container host is not doubled.
       - name: Run integration tests (net10.0)
         run: |
-          dotnet test Src/RCommon.sln \
+          dotnet test --solution Src/RCommon.sln \
             --configuration Release \
             --no-build \
             --framework net10.0 \
-            --verbosity normal \
-            --filter "Category=Integration"
+            --filter-trait "Category=Integration"
 
       - name: Run integration tests (net11.0)
         run: |
-          dotnet test Src/RCommon.sln \
+          dotnet test --solution Src/RCommon.sln \
             --configuration Release \
             --no-build \
             --framework net11.0 \
-            --verbosity normal \
-            --filter "Category=Integration"
+            --filter-trait "Category=Integration"
 
   publish:
     needs: build-and-test

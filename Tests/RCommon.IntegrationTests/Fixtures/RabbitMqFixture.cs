@@ -13,7 +13,7 @@ public sealed class RabbitMqFixture : IAsyncLifetime
 
     public string ConnectionString { get; private set; } = string.Empty;
 
-    public async Task InitializeAsync()
+    public async ValueTask InitializeAsync()
     {
         // Fail loud with an actionable message if no container runtime is reachable.
         try
@@ -29,5 +29,5 @@ public sealed class RabbitMqFixture : IAsyncLifetime
         ConnectionString = _container.GetConnectionString();
     }
 
-    public async Task DisposeAsync() => await _container.DisposeAsync();
+    public async ValueTask DisposeAsync() => await _container.DisposeAsync();
 }

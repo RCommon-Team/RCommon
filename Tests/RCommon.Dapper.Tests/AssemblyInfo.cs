@@ -6,4 +6,4 @@ using Xunit;
 // parallelism, other test classes in this assembly could race on that same global mutable state --
 // the same category of flakiness fixed for RCommon.Linq2Db.Tests by serializing that assembly.
 // Serialize this assembly's tests too, for the same reason.
-[assembly: CollectionBehavior(DisableTestParallelization = true)]
+[assembly: Xunit.v3.Parallelization(Mode = Xunit.Sdk.ParallelMode.None)]

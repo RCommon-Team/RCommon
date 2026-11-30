@@ -5,19 +5,28 @@
     <IsPackable>false</IsPackable>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-    <EnableMSTestRunner>false</EnableMSTestRunner>
-    <UseMicrosoftTestingPlatform>false</UseMicrosoftTestingPlatform>
+    <!-- RCommon.TestBase* are shared helper libraries, not runnable test projects. -->
+    <IsTestHelperProject Condition="$(MSBuildProjectName.StartsWith('RCommon.TestBase'))">true</IsTestHelperProject>
   </PropertyGroup>
 
-  <ItemGroup>
-    <!-- XUnit Testing Framework -->
-    <PackageReference Include="xunit" Version="2.9.3" />
-    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.5">
-      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
-      <PrivateAssets>all</PrivateAssets>
-    </PackageReference>
-    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
+  <!-- xunit v3 runs on Microsoft Testing Platform: test projects are executables, and
+       `dotnet test` uses MTP mode through the root global.json. -->
+  <PropertyGroup Condition="'$(IsTestHelperProject)' != 'true'">
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
 
+  <ItemGroup Condition="'$(IsTestHelperProject)' != 'true'">
+    <!-- XUnit Testing Framework -->
+    <PackageReference Include="xunit.v3" Version="4.0.3" />
+
+    <!-- Code Coverage. Settings live in Tests/testconfig.json; the coverlet command-line switch turns it on. -->
+    <PackageReference Include="coverlet.mtp" Version="10.1.1" />
+
+    <!-- Every test project gets <AssemblyName>.testconfig.json, which MTP reads for the coverlet settings. -->
+    <Content Include="$(MSBuildThisFileDirectory)testconfig.json" Link="$(AssemblyName).testconfig.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
     <!-- Mocking -->
     <PackageReference Include="Moq" Version="4.21.0" />
 
@@ -28,34 +37,5 @@
          Its namespace is AwesomeAssertions from 8.x on. Stay off FluentAssertions 8.x+, which
          switched to the Xceed commercial license. -->
     <PackageReference Include="AwesomeAssertions" Version="9.6.0" />
-
-    <!-- Code Coverage -->
-    <PackageReference Include="coverlet.collector" Version="10.1.1">
-      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
-      <PrivateAssets>all</PrivateAssets>
-    </PackageReference>
-    <PackageReference Include="coverlet.msbuild" Version="10.1.1">
-      <PrivateAssets>all</PrivateAssets>
-    </PackageReference>
   </ItemGroup>
-
-  <!-- Code Coverage Configuration -->
-  <PropertyGroup>
-    <CollectCoverage>true</CollectCoverage>
-    <CoverletOutputFormat>cobertura</CoverletOutputFormat>
-    <CoverletOutput>$(MSBuildProjectDirectory)/TestResults/coverage/$(TargetFramework)/</CoverletOutput>
-    <Include>[RCommon.*]*</Include>
-    <Exclude>[*.Tests]*,[RCommon.TestBase.*]*,[*]*.Fakers.*,[*]*.TestHelpers.*</Exclude>
-    <ExcludeByAttribute>Obsolete,GeneratedCodeAttribute,CompilerGeneratedAttribute</ExcludeByAttribute>
-  </PropertyGroup>
-
-  <ItemGroup>
-    <PackageReference Include="MinVer" Version="8.0.0" PrivateAssets="all" />
-  </ItemGroup>
-
-  <PropertyGroup>
-    <MinVerGenerateAssemblyVersion>true</MinVerGenerateAssemblyVersion>
-    <MinVerGenerateFileVersion>true</MinVerGenerateFileVersion>
-    <MinVerGenerateInformationalVersion>true</MinVerGenerateInformationalVersion>
-  </PropertyGroup>
 </Project>

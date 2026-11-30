@@ -20,6 +20,7 @@ namespace Examples.EventHandling.Outbox.Tests;
 /// store) are involved here that a silent regression in any one of them would be easy to miss without
 /// an end-to-end test.
 /// </summary>
+[Collection(OrderPlacedHandlerCollection.Name)]
 public class OutboxHappyPathTests
 {
     private static ServiceProvider BuildProvider(string databaseName)
