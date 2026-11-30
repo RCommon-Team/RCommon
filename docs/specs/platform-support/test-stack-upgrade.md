@@ -1,6 +1,6 @@
 # Test Stack Upgrade
 
-Status: draft, 2026-11-24. Jira: not yet linked.
+Status: draft, 2026-11-24. Jira: waived (infrastructure code, roadmap outside LeadVenture).
 
 ## Overview
 
