@@ -10,18 +10,10 @@ namespace RCommon.Finbuckle
     /// </summary>
     /// <typeparam name="TTenantInfo">The tenant information type used by Finbuckle.</typeparam>
     /// <remarks>
-    /// No <c>new()</c> constraint on net10.0 -- see the remarks on <see cref="IFinbuckleMultiTenantBuilder{TTenantInfo}"/>.
-    /// The net8.0/net9.0 builds reference an older Finbuckle.MultiTenant version whose own
-    /// <see cref="IMultiTenantContextAccessor{TTenantInfo}"/> still requires <c>new()</c>, so the
-    /// constraint must stay conditional per target framework.
+    /// No <c>new()</c> constraint -- see the remarks on <see cref="IFinbuckleMultiTenantBuilder{TTenantInfo}"/>.
     /// </remarks>
-#if NET10_0
     public class FinbuckleTenantIdAccessor<TTenantInfo> : ITenantIdAccessor
         where TTenantInfo : class, ITenantInfo
-#else
-    public class FinbuckleTenantIdAccessor<TTenantInfo> : ITenantIdAccessor
-        where TTenantInfo : class, ITenantInfo, new()
-#endif
     {
         private readonly IMultiTenantContextAccessor<TTenantInfo> _contextAccessor;
 

@@ -14,7 +14,7 @@ RCommon is a cohesive set of libraries with abstractions for widely used design 
 3. **Code testability** — straightforward dependency injection, minimal magic, high test coverage.
 4. **Open source** — Apache 2.0 licensed, forever.
 
-**Targets:** .NET 8, .NET 9, .NET 10
+**Targets:** .NET 10, .NET 11
 
 We track bugs, enhancement requests, and feature requests on [GitHub Issues](https://github.com/RCommon-Team/RCommon/issues) and are very responsive. Community support is available on [Stack Overflow](https://stackoverflow.com/questions/tagged/rcommon).
 

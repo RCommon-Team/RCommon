@@ -85,7 +85,7 @@ return 0;
 
 static List<string> FindPackageAssemblies(string srcRoot)
 {
-    var preferredTfms = new[] { "net10.0", "net9.0", "net8.0" };
+    var preferredTfms = new[] { "net10.0", "net11.0" };
     var result = new List<string>();
 
     foreach (var projectDir in Directory.GetDirectories(srcRoot, "RCommon.*"))
@@ -141,7 +141,7 @@ static Dictionary<string, string> FindNuGetLibraryPaths()
 {
     // Highest-preference TFM first: for each simple assembly name, keep the path found under the
     // most preferred compatible TFM folder encountered first.
-    var preferredTfmOrder = new[] { "net10.0", "net9.0", "net8.0", "netstandard2.1", "netstandard2.0" };
+    var preferredTfmOrder = new[] { "net10.0", "net11.0", "net9.0", "net8.0", "netstandard2.1", "netstandard2.0" };
     var result = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
 
     var nugetRoot = Path.Combine(

@@ -8,7 +8,7 @@ Swagger/OpenAPI operation filters for ASP.NET Core that automatically surface au
 - Detects `[Authorize]` attribute on controllers and actions and adds 401/403 response codes to the OpenAPI spec
 - Attaches OAuth2 security requirements to authorized operations
 - Respects `[AllowAnonymous]` to skip authorization header injection
-- Compatible with Swashbuckle.AspNetCore across .NET 8, .NET 9, and .NET 10
+- Compatible with Swashbuckle.AspNetCore across .NET 10 and .NET 11
 
 ## Installation
 

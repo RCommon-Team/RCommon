@@ -7,19 +7,19 @@
 
   <ItemGroup>
     <!-- Container runtime harness (talks to Podman via DOCKER_HOST). -->
-    <PackageReference Include="Testcontainers.PostgreSql" Version="4.6.0" />
-    <PackageReference Include="Testcontainers.RabbitMq" Version="4.6.0" />
+    <PackageReference Include="Testcontainers.PostgreSql" Version="4.17.0" />
+    <PackageReference Include="Testcontainers.RabbitMq" Version="4.17.0" />
 
     <!-- Postgres EF Core provider compatible with EF Core 10.0.8. -->
-    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.0" />
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="$(NpgsqlEfCoreVersion)" />
 
     <!-- Wolverine PostgreSQL durable message store (PersistMessagesWithPostgresql lives here; it is
          NOT a transitive dependency of WolverineFx.EntityFrameworkCore, which only brings WolverineFx.RDBMS). -->
     <PackageReference Include="WolverineFx.Postgresql" Version="5.39.1" />
 
-    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.8" />
-    <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.8" />
-    <PackageReference Include="Microsoft.Extensions.Logging" Version="10.0.8" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="$(MicrosoftPackagesVersion)" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="$(MicrosoftPackagesVersion)" />
+    <PackageReference Include="Microsoft.Extensions.Logging" Version="$(MicrosoftPackagesVersion)" />
   </ItemGroup>
 
   <ItemGroup>
