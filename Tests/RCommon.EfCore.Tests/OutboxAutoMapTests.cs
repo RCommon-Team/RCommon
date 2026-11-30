@@ -1,4 +1,4 @@
-using FluentAssertions;
+using AwesomeAssertions;
 using Microsoft.EntityFrameworkCore;
 using RCommon.Persistence.EFCore;
 using RCommon.Persistence.EFCore.Outbox;

@@ -1,5 +1,5 @@
 using Amazon.S3;
-using FluentAssertions;
+using AwesomeAssertions;
 using RCommon.Amazon.S3Objects;
 using RCommon.Blobs;
 using Xunit;

@@ -1,6 +1,6 @@
 using System;
 using System.Threading.Tasks;
-using FluentAssertions; // AwesomeAssertions ships the FluentAssertions namespace as a drop-in replacement
+using AwesomeAssertions;
 using MassTransit; // UsingInMemory + ConfigureEndpoints are native MassTransit extensions
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;

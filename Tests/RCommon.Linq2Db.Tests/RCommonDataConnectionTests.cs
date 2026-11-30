@@ -1,4 +1,4 @@
-using FluentAssertions;
+using AwesomeAssertions;
 using LinqToDB;
 using LinqToDB.Configuration;
 using LinqToDB.Data;

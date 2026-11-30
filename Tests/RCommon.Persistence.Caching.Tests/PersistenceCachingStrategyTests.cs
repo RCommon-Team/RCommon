@@ -1,4 +1,4 @@
-using FluentAssertions;
+using AwesomeAssertions;
 using RCommon.Persistence.Caching;
 using Xunit;
 

@@ -1,5 +1,5 @@
 using System.Threading.Tasks;
-using FluentAssertions;
+using AwesomeAssertions;
 using RCommon.MassTransit.StateMachines;
 using RCommon.StateMachines;
 using Xunit;

@@ -24,11 +24,10 @@
     <!-- Test Data Generation -->
     <PackageReference Include="Bogus" Version="35.6.5" />
 
-    <!-- Assertions: AwesomeAssertions is the Apache-2.0 community fork of FluentAssertions 7.x.
-         The 7.x line preserves the FluentAssertions namespace (ships FluentAssertions.dll) so
-         test code requires no `using` changes. 8.x+ renamed everything to AwesomeAssertions.
-         FluentAssertions 8.x switched to the Xceed commercial license. -->
-    <PackageReference Include="AwesomeAssertions" Version="7.2.1" />
+    <!-- Assertions: AwesomeAssertions is the Apache-2.0 community fork of FluentAssertions.
+         Its namespace is AwesomeAssertions from 8.x on. Stay off FluentAssertions 8.x+, which
+         switched to the Xceed commercial license. -->
+    <PackageReference Include="AwesomeAssertions" Version="9.6.0" />
 
     <!-- Code Coverage -->
     <PackageReference Include="coverlet.collector" Version="10.1.1">

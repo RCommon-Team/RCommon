@@ -1,4 +1,4 @@
-using FluentAssertions;
+using AwesomeAssertions;
 using MassTransit;
 using MassTransit.EntityFrameworkCoreIntegration;
 using Moq;

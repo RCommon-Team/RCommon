@@ -1,4 +1,4 @@
-using FluentAssertions;
+using AwesomeAssertions;
 using RCommon.Persistence;
 using System.Data.Common;
 using Xunit;

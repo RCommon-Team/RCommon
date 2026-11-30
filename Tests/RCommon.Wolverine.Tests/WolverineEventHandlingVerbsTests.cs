@@ -1,5 +1,5 @@
 using System.Linq;
-using FluentAssertions;
+using AwesomeAssertions;
 using Microsoft.Extensions.DependencyInjection;
 using RCommon.EventHandling.Producers;
 using RCommon.EventHandling.Routing;

@@ -1,6 +1,6 @@
 using System;
 using System.Threading.Tasks;
-using FluentAssertions;
+using AwesomeAssertions;
 using JasperFx.Resources; // AddResourceSetupOnStartup
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;

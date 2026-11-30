@@ -1,4 +1,4 @@
-using FluentAssertions;
+using AwesomeAssertions;
 using RCommon.Entities;
 using RCommon.EventHandling.Producers;
 using RCommon.Models.Events;

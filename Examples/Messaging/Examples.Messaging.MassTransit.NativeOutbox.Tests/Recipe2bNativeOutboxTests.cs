@@ -1,6 +1,6 @@
 using System;
 using System.Threading.Tasks;
-using FluentAssertions; // AwesomeAssertions ships the FluentAssertions namespace as a drop-in replacement
+using AwesomeAssertions;
 using MassTransit; // UsingInMemory + ConfigureEndpoints + IPublishEndpoint are native MassTransit
 using MassTransit.EntityFrameworkCoreIntegration; // MassTransit's OutboxMessage entity
 using Microsoft.EntityFrameworkCore;

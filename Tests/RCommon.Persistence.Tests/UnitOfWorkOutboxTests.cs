@@ -1,4 +1,4 @@
-using FluentAssertions;
+using AwesomeAssertions;
 using Moq;
 using RCommon.Entities;
 using RCommon.EventHandling;

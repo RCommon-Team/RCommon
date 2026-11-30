@@ -1,5 +1,5 @@
 using System;
-using FluentAssertions;
+using AwesomeAssertions;
 using RCommon.Persistence.Outbox;
 using Xunit;
 

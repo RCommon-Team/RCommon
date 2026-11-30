@@ -1,4 +1,4 @@
-using FluentAssertions;
+using AwesomeAssertions;
 using RCommon.Models.Events;
 using RCommon.Persistence.Outbox;
 using System.Text.Json;

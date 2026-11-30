@@ -1,5 +1,5 @@
 using Examples.Persistence.Sagas;
-using FluentAssertions;
+using AwesomeAssertions;
 using Microsoft.Extensions.DependencyInjection;
 using RCommon;
 using RCommon.Persistence.Sagas;

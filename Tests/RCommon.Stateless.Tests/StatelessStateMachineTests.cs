@@ -1,4 +1,4 @@
-using FluentAssertions;
+using AwesomeAssertions;
 using RCommon.Stateless;
 using RCommon.StateMachines;
 using Xunit;

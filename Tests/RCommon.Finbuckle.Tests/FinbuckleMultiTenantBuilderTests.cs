@@ -1,5 +1,5 @@
 using Finbuckle.MultiTenant.Abstractions;
-using FluentAssertions;
+using AwesomeAssertions;
 using Microsoft.Extensions.DependencyInjection;
 using RCommon.Finbuckle;
 using RCommon.Security.Claims;
