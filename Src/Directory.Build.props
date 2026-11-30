@@ -1,6 +1,7 @@
 <Project>
+  <Import Project="$(MSBuildThisFileDirectory)..\Directory.FrameworkVersions.props" />
   <ItemGroup>
-    <PackageReference Include="MinVer" Version="7.0.0" PrivateAssets="all" />
+    <PackageReference Include="MinVer" Version="8.0.0" PrivateAssets="all" />
   </ItemGroup>
   <PropertyGroup>
     <MinVerGenerateAssemblyVersion>true</MinVerGenerateAssemblyVersion>
@@ -9,7 +10,7 @@
     <!-- Emits a .xml doc sidecar next to every RCommon.*.dll, consumed by
          Tools/RCommon.ApiReferenceGenerator to build website/static/api-reference-full.txt.
          CS1591 (missing XML comment on a public member) is suppressed: enabling this surfaced
-         ~636 distinct undocumented public members across Src/ (1908 warnings x3 target
+         ~636 distinct undocumented public members across Src/ (1272 warnings x2 target
          frameworks): too large a volume to hand-fix as part of adding the reference generator.
          Tracked as follow-up documentation-hardening work, not fixed here. -->
     <GenerateDocumentationFile>true</GenerateDocumentationFile>

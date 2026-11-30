@@ -2,9 +2,9 @@
 
   <ItemGroup>
     <!-- MassTransit 8.x is the last Apache-2.0 line; 9.x (Massient) is commercial. Do not bump past 8.x. -->
-    <PackageReference Include="MassTransit" Version="8.5.9" />
-    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.8" />
-    <PackageReference Include="Microsoft.Extensions.Options" Version="10.0.8" />
+    <PackageReference Include="MassTransit" Version="8.5.12" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="$(MicrosoftPackagesVersion)" />
+    <PackageReference Include="Microsoft.Extensions.Options" Version="$(MicrosoftPackagesVersion)" />
   </ItemGroup>
 
   <ItemGroup>

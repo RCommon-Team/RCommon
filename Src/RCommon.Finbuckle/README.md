@@ -7,7 +7,7 @@ Finbuckle multitenancy provider for the RCommon framework. Adapts Finbuckle's `I
 - **Finbuckle integration** -- `FinbuckleTenantIdAccessor<TTenantInfo>` bridges Finbuckle's tenant context to RCommon's `ITenantIdAccessor`
 - **Automatic DI registration** -- `FinbuckleMultiTenantBuilder<TTenantInfo>` replaces the default `NullTenantIdAccessor` with the Finbuckle implementation
 - Works with all Finbuckle tenant resolution strategies (header, route, host, claim, etc.)
-- Targets .NET 8, .NET 9, and .NET 10
+- Targets .NET 10 and .NET 11
 
 ## Installation
 

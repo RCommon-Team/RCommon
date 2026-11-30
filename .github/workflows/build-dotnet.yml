@@ -1,4 +1,4 @@
-name: Build, Test, and Publish .NET 8/9/10 Solution
+name: Build, Test, and Publish .NET 10/11 Solution
 
 on:
   push:
@@ -19,23 +19,22 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
       - name: Setup .NET SDKs
-        uses: actions/setup-dotnet@v4
+        uses: actions/setup-dotnet@v6
         with:
           dotnet-version: |
-            8.0.x
-            9.0.x
             10.0.x
+            11.0.x
 
       - name: Restore dotnet tools
         run: dotnet tool restore
 
       - name: Install MinVer CLI
-        run: dotnet tool install --global minver-cli
+        run: dotnet tool install --global minver-cli --version 8.0.0
 
       - name: Restore dependencies
         run: dotnet restore Src/RCommon.sln
@@ -62,13 +61,13 @@ jobs:
             -reporttypes:"Cobertura;HtmlSummary"
 
       - name: Upload coverage report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: coverage-report
           path: Tests/TestResults/CoverageReport/
 
       - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@v4
+        uses: codecov/codecov-action@v7
         with:
           files: Tests/TestResults/CoverageReport/Cobertura.xml
           fail_ci_if_error: false
@@ -89,7 +88,7 @@ jobs:
             /p:MinVerVersionOverride=${{ steps.minver.outputs.version }}
 
       - name: Upload NuGet packages artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: nuget-packages
           path: |
@@ -115,17 +114,16 @@ jobs:
       (github.event_name == 'pull_request' && github.base_ref == 'main')
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
       - name: Setup .NET SDKs
-        uses: actions/setup-dotnet@v4
+        uses: actions/setup-dotnet@v6
         with:
           dotnet-version: |
-            8.0.x
-            9.0.x
             10.0.x
+            11.0.x
 
       - name: Restore dependencies
         run: dotnet restore Src/RCommon.sln
@@ -139,13 +137,14 @@ jobs:
       - name: Start storage emulators
         run: |
           # LocalStack (S3) for RCommon.Amazon.S3Objects.Tests (client targets http://localhost:4566).
+          # LocalStack is held at tag 3: newer tags reportedly require LOCALSTACK_AUTH_TOKEN (see docs/specs/platform-support/platform-support.md, license-hold register).
           docker run -d --name localstack -p 4566:4566 -e SERVICES=s3 localstack/localstack:3
           # Azurite (Azure Blob) for RCommon.Azure.Blobs.Tests (UseDevelopmentStorage=true -> localhost:10000-10002).
           # --skipApiVersionCheck: the Azure SDK sends an x-ms-version newer than Azurite's supported
           # set, which Azurite rejects with 400 InvalidHeaderValue unless the check is disabled.
           docker run -d --name azurite \
             -p 10000:10000 -p 10001:10001 -p 10002:10002 \
-            mcr.microsoft.com/azure-storage/azurite:latest \
+            mcr.microsoft.com/azure-storage/azurite:3.38.0 \
             azurite --blobHost 0.0.0.0 --queueHost 0.0.0.0 --tableHost 0.0.0.0 --skipApiVersionCheck
 
       # GitHub-hosted ubuntu-latest ships Docker but not a pre-configured rootless Podman socket.
@@ -187,11 +186,24 @@ jobs:
           done
           (exec 3<>/dev/tcp/localhost/10000) 2>/dev/null || { echo "Azurite did not become ready"; exit 1; }
 
-      - name: Run integration tests
+      # Run the two frameworks sequentially (not in one multi-TFM invocation) so they never hit the
+      # shared fixed-endpoint emulators (LocalStack bucket, Azurite container) at the same time and
+      # the 2 GiB container host is not doubled.
+      - name: Run integration tests (net10.0)
         run: |
           dotnet test Src/RCommon.sln \
             --configuration Release \
             --no-build \
+            --framework net10.0 \
+            --verbosity normal \
+            --filter "Category=Integration"
+
+      - name: Run integration tests (net11.0)
+        run: |
+          dotnet test Src/RCommon.sln \
+            --configuration Release \
+            --no-build \
+            --framework net11.0 \
             --verbosity normal \
             --filter "Category=Integration"
 
@@ -204,15 +216,15 @@ jobs:
     if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/')
     steps:
       - name: Download NuGet packages
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: nuget-packages
           path: packages
 
       - name: Setup .NET
-        uses: actions/setup-dotnet@v4
+        uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: '8.0.x'
+          dotnet-version: '10.0.x'
 
       - name: Publish NuGet packages
         run: |

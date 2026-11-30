@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
 	<PropertyGroup>
-		<TargetFrameworks>net8.0;net9.0;net10.0</TargetFrameworks>
+		<TargetFrameworks>net10.0;net11.0</TargetFrameworks>
 		<Nullable>enable</Nullable>
 		<GeneratePackageOnBuild>True</GeneratePackageOnBuild>
 		<Title>RCommon.RedisCache</Title>
@@ -17,19 +17,8 @@
 		<PackageReadmeFile>README.md</PackageReadmeFile>
 	</PropertyGroup>
 
-	<ItemGroup Condition=" '$(TargetFramework)' == 'net8.0' ">
-		<PackageReference Include="Microsoft.Extensions.Caching.StackExchangeRedis" Version="8.0.27" />
-		<!-- Force non-deprecated System.IO.Pipelines. Transitive resolution on net8.0 would
-		     otherwise pin 5.0.1, which NuGet marks as Legacy/Other. -->
-		<PackageReference Include="System.IO.Pipelines" Version="8.0.0" />
-	</ItemGroup>
-
-	<ItemGroup Condition=" '$(TargetFramework)' == 'net9.0' ">
-		<PackageReference Include="Microsoft.Extensions.Caching.StackExchangeRedis" Version="9.0.16" />
-	</ItemGroup>
-
-	<ItemGroup Condition=" '$(TargetFramework)' == 'net10.0' ">
-		<PackageReference Include="Microsoft.Extensions.Caching.StackExchangeRedis" Version="10.0.8" />
+	<ItemGroup>
+		<PackageReference Include="Microsoft.Extensions.Caching.StackExchangeRedis" Version="$(MicrosoftPackagesVersion)" />
 	</ItemGroup>
 
   <ItemGroup>
@@ -52,7 +41,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Update="MinVer" Version="7.0.0" />
+    <PackageReference Update="MinVer" Version="8.0.0" />
   </ItemGroup>
 
 </Project>

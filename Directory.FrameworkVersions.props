@@ -1,0 +1,22 @@
+<Project>
+  <!--
+    Single source of truth for Microsoft-owned package versions, per target framework.
+    A net11.0 build must not mix 10.0.x and 11.0.x assemblies: a test project that pins an older
+    Microsoft.Extensions.* than the library it references fails restore with NU1605. Every Src and
+    Tests project therefore references $(MicrosoftPackagesVersion) instead of a literal version.
+
+    Covers: Microsoft.Extensions.*, Microsoft.EntityFrameworkCore.*, Microsoft.Data.Sqlite and
+    Microsoft.AspNetCore.* packages.
+
+    Examples are net10.0-only and pin the net10.0 value below as a literal. When bumping the 10.0.x
+    value here, bump the Examples to match.
+  -->
+  <PropertyGroup Condition="'$(TargetFramework)' == 'net10.0'">
+    <MicrosoftPackagesVersion>10.0.15</MicrosoftPackagesVersion>
+    <NpgsqlEfCoreVersion>10.0.4</NpgsqlEfCoreVersion>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(TargetFramework)' == 'net11.0'">
+    <MicrosoftPackagesVersion>11.0.0</MicrosoftPackagesVersion>
+    <NpgsqlEfCoreVersion>11.0.0</NpgsqlEfCoreVersion>
+  </PropertyGroup>
+</Project>

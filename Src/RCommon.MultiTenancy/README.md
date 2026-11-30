@@ -7,7 +7,7 @@ Multitenancy builder abstraction for the RCommon framework. Provides the `WithMu
 - **Fluent builder API** -- `WithMultiTenancy<TBuilder>()` extension method for registering multitenancy providers
 - **Provider-agnostic** -- `IMultiTenantBuilder` interface that concrete providers (e.g., Finbuckle) implement
 - Works with `IMultiTenant` entities and `ITenantIdAccessor` for automatic repository-level tenant filtering
-- Targets .NET 8, .NET 9, and .NET 10
+- Targets .NET 10 and .NET 11
 
 ## Installation
 

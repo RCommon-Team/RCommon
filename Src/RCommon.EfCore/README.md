@@ -16,7 +16,7 @@ Entity Framework Core implementation of the RCommon persistence abstractions. Pr
 - Automatic entity event tracking for domain event dispatching on add, update, and delete
 - **Soft delete** -- entities implementing `ISoftDelete` are automatically filtered on reads and logically deleted on writes
 - **Multitenancy** -- entities implementing `IMultiTenant` are automatically filtered by tenant on reads and stamped with `TenantId` on writes
-- Targets .NET 8, .NET 9, and .NET 10
+- Targets .NET 10 and .NET 11
 
 ## Installation
 

@@ -7,7 +7,7 @@ ASP.NET Core integration for the RCommon security abstractions. Provides `HttpCo
 - **HTTP context principal accessor** -- `HttpContextCurrentPrincipalAccessor` reads the authenticated user from `IHttpContextAccessor.HttpContext.User`
 - **One-line DI registration** -- `WithClaimsAndPrincipalAccessorForWeb()` registers all security services wired to the HTTP context
 - **Drop-in replacement** -- use instead of `WithClaimsAndPrincipalAccessor()` in ASP.NET Core applications
-- Targets .NET 8, .NET 9, and .NET 10
+- Targets .NET 10 and .NET 11
 
 ## Installation
 

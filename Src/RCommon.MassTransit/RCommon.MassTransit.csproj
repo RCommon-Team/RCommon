@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-	  <TargetFrameworks>net8.0;net9.0;net10.0</TargetFrameworks>
+	  <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
 	  <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
 	  <Title>RCommon.MassTransit</Title>
 	  <PackageProjectUrl>https://rcommon.com</PackageProjectUrl>
@@ -20,7 +20,7 @@
 
   <ItemGroup>
     <!-- MassTransit 8.x is the last Apache-2.0 line; 9.x (Massient) is commercial. Do not bump past 8.x. -->
-    <PackageReference Include="MassTransit" Version="8.5.9" />
+    <PackageReference Include="MassTransit" Version="8.5.12" />
   </ItemGroup>
 
   <ItemGroup>
@@ -42,7 +42,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
-	  <PackageReference Update="MinVer" Version="7.0.0" />
+	  <PackageReference Update="MinVer" Version="8.0.0" />
 	</ItemGroup>
 
 </Project>

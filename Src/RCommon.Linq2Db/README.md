@@ -16,7 +16,7 @@ Linq2Db implementation of the RCommon persistence abstractions. Provides a LINQ-
 - Domain event tracking integrated into add, update, and delete operations
 - **Soft delete** -- entities implementing `ISoftDelete` are automatically filtered on reads and logically deleted on writes
 - **Multitenancy** -- entities implementing `IMultiTenant` are automatically filtered by tenant on reads and stamped with `TenantId` on writes
-- Targets .NET 8, .NET 9, and .NET 10
+- Targets .NET 10 and .NET 11
 
 ## Installation
 
