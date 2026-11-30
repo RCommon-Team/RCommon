@@ -1,4 +1,4 @@
-using FluentAssertions;
+using AwesomeAssertions;
 using MediatR;
 using RCommon.MediatR.Subscribers;
 using Xunit;

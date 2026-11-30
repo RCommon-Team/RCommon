@@ -1,4 +1,4 @@
-using FluentAssertions;
+using AwesomeAssertions;
 using RCommon.Entities;
 using RCommon.Persistence.Crud;
 using System.Linq.Expressions;

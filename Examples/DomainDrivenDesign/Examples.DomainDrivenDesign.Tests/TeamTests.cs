@@ -1,5 +1,5 @@
 using Examples.DomainDrivenDesign;
-using FluentAssertions;
+using AwesomeAssertions;
 using Xunit;
 
 namespace Examples.DomainDrivenDesign.Tests;

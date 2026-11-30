@@ -1,5 +1,5 @@
 using Azure.Storage.Blobs;
-using FluentAssertions;
+using AwesomeAssertions;
 using RCommon.Azure.Blobs;
 using RCommon.Blobs;
 using Xunit;

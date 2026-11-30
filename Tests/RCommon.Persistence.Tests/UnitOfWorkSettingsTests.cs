@@ -1,4 +1,4 @@
-using FluentAssertions;
+using AwesomeAssertions;
 using RCommon.Persistence.Transactions;
 using System.Transactions;
 using Xunit;

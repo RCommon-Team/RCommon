@@ -1,5 +1,5 @@
 using System;
-using FluentAssertions;
+using AwesomeAssertions;
 using RCommon.Persistence;
 using RCommon.Persistence.Crud;
 using Xunit;

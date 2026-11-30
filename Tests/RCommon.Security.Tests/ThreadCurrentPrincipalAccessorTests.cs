@@ -1,6 +1,6 @@
 using System.Security.Claims;
 using System.Security.Principal;
-using FluentAssertions;
+using AwesomeAssertions;
 using RCommon.Security.Claims;
 using Xunit;
 

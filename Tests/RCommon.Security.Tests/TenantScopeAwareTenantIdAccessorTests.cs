@@ -1,5 +1,5 @@
 using System;
-using FluentAssertions;
+using AwesomeAssertions;
 using Moq;
 using RCommon.Security.Claims;
 using Xunit;

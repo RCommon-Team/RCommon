@@ -1,5 +1,5 @@
 using Examples.EventHandling.MediatR;
-using FluentAssertions;
+using AwesomeAssertions;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using RCommon;

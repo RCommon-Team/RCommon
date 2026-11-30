@@ -1,4 +1,4 @@
-using FluentAssertions;
+using AwesomeAssertions;
 using RCommon.EventHandling.Producers;
 using Xunit;
 

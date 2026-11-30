@@ -1,5 +1,5 @@
 // Tests/RCommon.Entities.Tests/DomainEventTests.cs
-using FluentAssertions;
+using AwesomeAssertions;
 using RCommon.Entities;
 using RCommon.Models.Events;
 using Xunit;

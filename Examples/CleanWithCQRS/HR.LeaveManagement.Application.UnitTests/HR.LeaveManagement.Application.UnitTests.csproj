@@ -9,9 +9,9 @@
 
 	<ItemGroup>
 		<PackageReference Include="Bogus" Version="35.6.5" />
-		<!-- AwesomeAssertions 7.x: Apache-2.0 community fork of FluentAssertions 7.x that
-		     preserves the FluentAssertions namespace. FluentAssertions 8.x is commercial (Xceed). -->
-		<PackageReference Include="AwesomeAssertions" Version="7.2.1" />
+		<!-- AwesomeAssertions: Apache-2.0 community fork of FluentAssertions.
+		     FluentAssertions 8.x+ is commercial (Xceed). -->
+		<PackageReference Include="AwesomeAssertions" Version="9.6.0" />
 		<PackageReference Include="Microsoft.Extensions.Configuration" Version="10.0.15" />
 		<PackageReference Include="Microsoft.Extensions.Configuration.EnvironmentVariables" Version="10.0.15" />
 		<PackageReference Include="Microsoft.Extensions.Configuration.UserSecrets" Version="10.0.15" />

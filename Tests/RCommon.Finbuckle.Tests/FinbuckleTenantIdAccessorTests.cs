@@ -1,5 +1,5 @@
 using Finbuckle.MultiTenant.Abstractions;
-using FluentAssertions;
+using AwesomeAssertions;
 using RCommon.Finbuckle;
 using Xunit;
 

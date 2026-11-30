@@ -1,5 +1,5 @@
 using Examples.EventHandling.TransactionScript;
-using FluentAssertions;
+using AwesomeAssertions;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using RCommon;

@@ -1,7 +1,7 @@
 using System;
 using System.Threading.Tasks;
 using System.Transactions;
-using FluentAssertions;
+using AwesomeAssertions;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Npgsql;

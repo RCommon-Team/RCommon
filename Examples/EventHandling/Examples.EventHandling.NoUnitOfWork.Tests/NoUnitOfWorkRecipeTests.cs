@@ -1,4 +1,4 @@
-using FluentAssertions;
+using AwesomeAssertions;
 using Examples.EventHandling.NoUnitOfWork;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;

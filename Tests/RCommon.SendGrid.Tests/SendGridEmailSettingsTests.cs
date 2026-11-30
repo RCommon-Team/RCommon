@@ -1,4 +1,4 @@
-using FluentAssertions;
+using AwesomeAssertions;
 using RCommon.Emailing.SendGrid;
 using Xunit;
 

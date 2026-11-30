@@ -1,7 +1,7 @@
 using Examples.EventHandling.Outbox.Modular.Billing;
 using Examples.EventHandling.Outbox.Modular.Ordering;
 using Examples.EventHandling.Outbox.Modular.Shipping;
-using FluentAssertions;
+using AwesomeAssertions;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using RCommon;

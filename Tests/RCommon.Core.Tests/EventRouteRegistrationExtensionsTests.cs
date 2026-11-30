@@ -1,5 +1,5 @@
 using Microsoft.Extensions.DependencyInjection;
-using FluentAssertions;
+using AwesomeAssertions;
 using RCommon.EventHandling;
 using RCommon.EventHandling.Routing;
 using RCommon.Models.Events;

@@ -1,6 +1,6 @@
 using System;
 using System.Reflection;
-using FluentAssertions;
+using AwesomeAssertions;
 using RCommon.Entities;
 using RCommon.Persistence.Crud;
 using Xunit;
