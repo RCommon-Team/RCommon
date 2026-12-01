@@ -114,6 +114,57 @@ public class AuthorizeCheckOperationFilterTests
     }
 
     [Fact]
+    public async Task Apply_WhenSerialized_EmitsOAuth2RequirementAndAuthFailureResponses()
+    {
+        // The OpenAPI 3 object model resolves scheme references when the document is written, so
+        // assert on the serialized document rather than only on the in-memory operation.
+        var operation = new OpenApiOperation { Responses = new OpenApiResponses() };
+
+        var document = new OpenApiDocument
+        {
+            Info = new OpenApiInfo { Title = "t", Version = "1" },
+            Components = new OpenApiComponents
+            {
+                SecuritySchemes = new Dictionary<string, IOpenApiSecurityScheme>
+                {
+                    ["oauth2"] = new OpenApiSecurityScheme
+                    {
+                        Type = SecuritySchemeType.OAuth2,
+                        Flows = new OpenApiOAuthFlows
+                        {
+                            ClientCredentials = new OpenApiOAuthFlow
+                            {
+                                TokenUrl = new Uri("https://example.test/token"),
+                                Scopes = new Dictionary<string, string> { ["api"] = "api" }
+                            }
+                        }
+                    }
+                }
+            },
+            Paths = new OpenApiPaths
+            {
+                ["/things"] = new OpenApiPathItem
+                {
+                    Operations = new Dictionary<HttpMethod, OpenApiOperation> { [HttpMethod.Get] = operation }
+                }
+            }
+        };
+
+        new AuthorizeCheckOperationFilter().Apply(operation,
+            CreateOperationFilterContext(typeof(AuthorizedController), "AuthorizedMethod", document));
+
+        var json = await document.SerializeAsJsonAsync(OpenApiSpecVersion.OpenApi3_0);
+
+        using var parsed = System.Text.Json.JsonDocument.Parse(json);
+        var get = parsed.RootElement.GetProperty("paths").GetProperty("/things").GetProperty("get");
+        get.GetProperty("responses").TryGetProperty("401", out _).Should().BeTrue();
+        get.GetProperty("responses").TryGetProperty("403", out _).Should().BeTrue();
+        var requirement = get.GetProperty("security")[0].GetProperty("oauth2");
+        requirement.GetArrayLength().Should().Be(1);
+        requirement[0].GetString().Should().Be("api");
+    }
+
+    [Fact]
     public void Apply_DoesNotDuplicateResponses()
     {
         // Arrange
@@ -146,7 +197,7 @@ public class AuthorizeCheckOperationFilterTests
         filter.Should().BeAssignableTo<IOperationFilter>();
     }
 
-    private OperationFilterContext CreateOperationFilterContext(Type controllerType, string methodName)
+    private OperationFilterContext CreateOperationFilterContext(Type controllerType, string methodName, OpenApiDocument? document = null)
     {
         var methodInfo = controllerType.GetMethod(methodName)!;
 
@@ -162,7 +213,7 @@ public class AuthorizeCheckOperationFilterTests
 
         var schemaRepository = new SchemaRepository();
         var schemaGenerator = new Mock<ISchemaGenerator>();
-        var openApiDocument = new OpenApiDocument();
+        var openApiDocument = document ?? new OpenApiDocument();
 
         return new OperationFilterContext(
             apiDescription,

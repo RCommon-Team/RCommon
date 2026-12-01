@@ -163,10 +163,9 @@ void AddSwaggerDoc(IServiceCollection services)
             Scheme = "Bearer"
         });
 
-        var bearerScheme = new OpenApiSecuritySchemeReference("Bearer");
-        c.AddSecurityRequirement(_ => new OpenApiSecurityRequirement()
+        c.AddSecurityRequirement(document => new OpenApiSecurityRequirement()
         {
-            { bearerScheme, new List<string>() }
+            { new OpenApiSecuritySchemeReference("Bearer", document), new List<string>() }
         });
 
         c.SwaggerDoc("v1", new OpenApiInfo

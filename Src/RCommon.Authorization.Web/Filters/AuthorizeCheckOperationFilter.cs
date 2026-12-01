@@ -35,7 +35,7 @@ namespace RCommon.Authorization.Web.Filters
             operation.Responses?.TryAdd("403", new OpenApiResponse { Description = "Forbidden" });
 
             // Attach an OAuth2 security requirement referencing the "api" scope.
-            var oAuthScheme = new OpenApiSecuritySchemeReference("oauth2");
+            var oAuthScheme = new OpenApiSecuritySchemeReference("oauth2", context.Document);
 
             operation.Security = new List<OpenApiSecurityRequirement>
                 {

@@ -127,6 +127,12 @@ builder.Services.AddSwaggerGen(options =>
 });
 ```
 
+:::note Swashbuckle 11 and Microsoft.OpenApi 3
+`RCommon.Authorization.Web` builds against Swashbuckle.AspNetCore 11, which brings Microsoft.OpenApi 3. Your application must use the same Swashbuckle major, because the filters use the OpenAPI 3 object model (for example `OpenApiSecuritySchemeReference`). A Swashbuckle 10 / Microsoft.OpenApi 2 host will not load them.
+
+If you write your own `AddSecurityRequirement` callback, create the reference against the document it is given (`new OpenApiSecuritySchemeReference("oauth2", document)`). A reference without a document serializes as an empty `{ }` requirement.
+:::
+
 ## Usage
 
 ### Accessing the current user

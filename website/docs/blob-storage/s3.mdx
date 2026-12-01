@@ -105,6 +105,10 @@ builder.Services.AddRCommon()
     });
 ```
 
+:::note AWSSDK.S3 4 checksums
+`RCommon.Amazon.S3Objects` uses AWSSDK.S3 4, which sends and validates request checksums by default. For stores configured with a `ServiceUrl`, RCommon turns this off (checksums only when the service requires them), matching the behavior of earlier releases, because older S3-compatible stores can reject the default checksum headers. Stores that use AWS S3 directly keep the SDK defaults.
+:::
+
 ### Registering multiple stores
 
 ```csharp

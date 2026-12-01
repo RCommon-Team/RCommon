@@ -1,4 +1,5 @@
 using Amazon;
+using Amazon.Runtime;
 using Amazon.Runtime.CredentialManagement;
 using Amazon.S3;
 using Microsoft.Extensions.DependencyInjection;
@@ -32,7 +33,12 @@ public class AmazonS3ObjectsBuilder : IAmazonS3ObjectsBuilder
                 if (storeOptions.Region != null)
                     config.RegionEndpoint = RegionEndpoint.GetBySystemName(storeOptions.Region);
                 if (storeOptions.ServiceUrl != null)
+                {
                     config.ServiceURL = storeOptions.ServiceUrl;
+                    // AWSSDK.S3 4 sends and validates checksums by default; S3-compatible stores may reject them.
+                    config.RequestChecksumCalculation = RequestChecksumCalculation.WHEN_REQUIRED;
+                    config.ResponseChecksumValidation = ResponseChecksumValidation.WHEN_REQUIRED;
+                }
                 config.ForcePathStyle = storeOptions.ForcePathStyle;
 
                 IAmazonS3 client;
