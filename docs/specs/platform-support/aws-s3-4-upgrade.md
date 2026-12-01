@@ -60,8 +60,8 @@ No change expected.
 - SDK 4 response properties are nullable. The only affected call site was the list-paging loop (`IsTruncated` is now `bool?`); it stops on `null`, which is the same as `false`. No public RCommon signature changed.
 - SDK 4 sends and validates checksums by default (`WHEN_SUPPORTED`), which S3-compatible stores can reject. When a consumer sets `ServiceUrl` (MinIO, LocalStack, other S3-compatible stores), `AmazonS3ObjectsBuilder` now sets request and response checksums to `WHEN_REQUIRED`. Without a `ServiceUrl` (real AWS) the SDK defaults are untouched. Both paths are covered by unit tests, and the behavior is documented in `blob-storage/s3.mdx`.
 - The LocalStack image stays at `3`; no image change was needed.
-- Pre-existing, not caused by this stage: two `RCommon.Amazon.S3Objects.Tests` metadata tests fail against LocalStack 3 on SDK 3.7.410.7 and 4.1.3 alike (`GetPropertiesAsync` returns keys with the `x-amz-meta-` prefix; the tests expect them unprefixed). Left for a separate fix.
+- Pre-existing, not caused by this stage, and fixed afterwards: `GetPropertiesAsync` returned metadata keys with the SDK's `x-amz-meta-` header prefix (on 3.7.410.7 and 4.1.3 alike), so a key uploaded as `env` came back as `x-amz-meta-env`. The service now strips the prefix; a mocked-client unit test covers it and the two LocalStack tests pass.
 
 ## Open Questions
 
-- Should the `x-amz-meta-` prefix mismatch be fixed in `GetPropertiesAsync` or in the tests? Out of scope here; track separately.
+- Resolved: the `x-amz-meta-` prefix mismatch was a defect in `GetPropertiesAsync`, not in the tests, and is fixed there. Callers who worked around it by reading prefixed keys will see unprefixed keys in 3.3.0 (changelog entry).
