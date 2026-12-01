@@ -12,6 +12,7 @@ const config: Config = {
   organizationName: 'RCommon-Team',
   projectName: 'RCommon',
   onBrokenLinks: 'throw',
+  onBrokenAnchors: 'throw',
   onBrokenMarkdownLinks: 'warn',
   trailingSlash: false,
 
@@ -25,16 +26,6 @@ const config: Config = {
       src: 'https://context7.com/widget.js',
       'data-library': '/rcommon-team/rcommon',
       async: true,
-    },
-  ],
-
-  headTags: [
-    {
-      tagName: 'meta',
-      attributes: {
-        name: 'google-site-verification',
-        content: 'YOUR_VERIFICATION_CODE', // TODO: Replace with real Search Console verification code
-      },
     },
   ],
 

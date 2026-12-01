@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://rcommon.com/sitemap.xml
