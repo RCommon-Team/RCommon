@@ -5,7 +5,7 @@
 ## Key Facts
 
 - License: Apache 2.0
-- Targets: .NET 8, .NET 9, .NET 10
+- Targets: .NET 10, .NET 11
 - 37+ NuGet packages with pluggable provider model
 - Fluent DI-first configuration via single AddRCommon() builder chain
 - GitHub: https://github.com/RCommon-Team/RCommon

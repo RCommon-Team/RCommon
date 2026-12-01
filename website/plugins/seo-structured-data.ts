@@ -8,7 +8,7 @@ const SOFTWARE_APPLICATION_JSONLD = {
     'Open-source .NET infrastructure library providing battle-tested abstractions for persistence, CQRS, event handling, messaging, caching, and more.',
   url: 'https://rcommon.com',
   applicationCategory: 'DeveloperApplication',
-  operatingSystem: '.NET 8, .NET 9, .NET 10',
+  operatingSystem: '.NET 10, .NET 11',
   license: 'https://opensource.org/licenses/Apache-2.0',
   offers: {
     '@type': 'Offer',
