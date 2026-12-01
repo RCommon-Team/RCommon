@@ -1,7 +1,7 @@
-import React from 'react';
+import React, {type ReactNode} from 'react';
 import clsx from 'clsx';
 import { ThemeClassNames } from '@docusaurus/theme-common';
-import { useDoc } from '@docusaurus/theme-common/internal';
+import { useDoc } from '@docusaurus/plugin-content-docs/client';
 import Heading from '@theme/Heading';
 import MDXContent from '@theme/MDXContent';
 import type { Props } from '@theme/DocItem/Content';
@@ -15,10 +15,10 @@ function useSyntheticTitle(): string | null {
 
 function checkIsGuide(): boolean {
   const { frontMatter } = useDoc();
-  return frontMatter.is_guide || false;
+  return (frontMatter as { is_guide?: boolean }).is_guide || false;
 }
 
-export default function DocItemContent({ children }: Props): JSX.Element {
+export default function DocItemContent({ children }: Props): ReactNode {
   const syntheticTitle = useSyntheticTitle();
   const isGuide = checkIsGuide();
 

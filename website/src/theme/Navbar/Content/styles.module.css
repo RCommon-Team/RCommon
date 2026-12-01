@@ -51,3 +51,8 @@ Hide color mode toggle in small viewports
 [data-theme='dark'] .dividerLine {
   color: #384250;
 }
+
+/* Restore Infima style that broke with CSS Cascade Layers (docusaurus#11142) */
+:global(.navbar__items--right) > :last-child {
+  padding-right: 0;
+}

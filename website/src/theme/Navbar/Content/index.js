@@ -1,5 +1,6 @@
 import React from 'react';
-import { useThemeConfig, ErrorCauseBoundary } from '@docusaurus/theme-common';
+import clsx from 'clsx';
+import { useThemeConfig, ErrorCauseBoundary, ThemeClassNames } from '@docusaurus/theme-common';
 import { splitNavbarItems, useNavbarMobileSidebar } from '@docusaurus/theme-common/internal';
 import NavbarItem from '@theme/NavbarItem';
 import NavbarColorModeToggle from '@theme/Navbar/ColorModeToggle';
@@ -38,13 +39,13 @@ ${JSON.stringify(item, null, 2)}`,
 function NavbarContentLayout({ left, right, searchBarItem }) {
   return (
     <div className="navbar__inner">
-      <div className="navbar__items">{left}</div>
+      <div className={clsx(ThemeClassNames.layout.navbar.containerLeft, 'navbar__items')}>{left}</div>
       {!searchBarItem && (
         <NavbarSearch>
           <SearchBar />
         </NavbarSearch>
       )}
-      <div className="navbar__items navbar__items--right">
+      <div className={clsx(ThemeClassNames.layout.navbar.containerRight, 'navbar__items navbar__items--right')}>
         {right}
       </div>
     </div>
