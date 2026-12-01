@@ -4,8 +4,8 @@ import BrowserOnly from '@docusaurus/BrowserOnly';
 import './styles.css';
 
 // Modal Implementation
-const Modal = props => {
-  const closeOnEscapeKeyDown = e => {
+const Modal = (props: any) => {
+  const closeOnEscapeKeyDown = (e: KeyboardEvent) => {
     if (e.key === 'Escape') {
       props.onClose();
     }
@@ -37,7 +37,7 @@ const Modal = props => {
   );
 };
 
-const Thumbnail = ({ src, ...restProps }) => {
+const Thumbnail = ({ src, ...restProps }: { src: string; [key: string]: any }) => {
   const [openModal, setOpenModal] = useState(false);
   const resolvedImage = require(`@site/static${src}`).default;
   return (

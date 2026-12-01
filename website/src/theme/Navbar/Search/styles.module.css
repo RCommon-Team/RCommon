@@ -21,6 +21,7 @@ see https://github.com/facebook/docusaurus/issues/9527#issuecomment-1805272379
 @media (max-width: 996px) {
   .navbarSearchContainer {
     position: absolute;
+    z-index: 0; /* contain the search plugin's z-index:1 icon so the mobile sidebar paints above it */
     right: 1.5rem;
   }
 }

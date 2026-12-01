@@ -13,7 +13,6 @@ const config: Config = {
   projectName: 'RCommon',
   onBrokenLinks: 'throw',
   onBrokenAnchors: 'throw',
-  onBrokenMarkdownLinks: 'warn',
   trailingSlash: false,
 
   i18n: {
@@ -70,6 +69,9 @@ const config: Config = {
 
   markdown: {
     mermaid: true,
+    hooks: {
+      onBrokenMarkdownLinks: 'warn',
+    },
   },
 
   themeConfig: {
