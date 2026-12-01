@@ -1,6 +1,6 @@
 # 3.3.0 Release
 
-Status: draft, 2026-11-24. Jira: not yet linked.
+Status: changelog and migration note written 2026-11-30; Docusaurus cut and tag pending. Jira: waived (infrastructure code; roadmap is outside LeadVenture).
 
 ## Overview
 
@@ -59,4 +59,4 @@ Not applicable.
 
 ## Open Questions
 
-- Which Wolverine, Swashbuckle, and AWSSDK.S3 consumer-facing changes are real (versus inferred) is not known until those stages complete; the changelog is written last for that reason.
+- Resolved: the consumer-facing Wolverine, Swashbuckle, and AWSSDK.S3 changes are the ones recorded in each stage's Findings section, and the changelog is written from them. Also added: the S3 metadata-key fix, which changes what callers read back.

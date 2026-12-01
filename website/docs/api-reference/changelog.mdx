@@ -12,6 +12,44 @@ The authoritative release history for all RCommon packages is maintained on GitH
 
 ## Recent Changes
 
+### 3.3.0
+
+Platform refresh: .NET 8 and .NET 9 are removed, .NET 11 is added, and dependencies move to their current majors. The minor version bump is deliberate. RCommon's own public API signatures are unchanged, but the platform and dependency changes below can break consumers at restore or at runtime, so read **Breaking** before upgrading. See the [3.3.0 migration section](./migration-guide.mdx#upgrading-to-330-platform-refresh) for a checklist.
+
+**Breaking**
+
+- **.NET 8 and .NET 9 support is removed.** Every package targets `net10.0` and `net11.0` only. Both older runtimes reached end of support on 2026-11-10. A project targeting `net8.0` or `net9.0` fails restore against 3.3.0 (NU1202). **Stay on 3.2.x** if you cannot move; 3.2.1 is the last release with `net8.0` and `net9.0` assets.
+- **New Microsoft dependency floors.** On `net10.0` the packages require Microsoft.Extensions.\*, Entity Framework Core and ASP.NET Core packages at **10.0.15 or later**; on `net11.0`, **11.0.0 or later**. An application that pins an older Microsoft package than that fails with NU1605 (package downgrade). Raise the pin or remove it.
+- **WolverineFx 6 (was 5.39.1; now 6.66.1)** in `RCommon.Wolverine` and `RCommon.Wolverine.Outbox`. No RCommon API changed, and the outbox guarantees from 3.2.x are preserved, but three Wolverine 6 changes reach consumers:
+  - `RCommon.Wolverine` now references **`WolverineFx.RuntimeCompilation`**, because Wolverine 6 no longer ships Roslyn code generation in the core package. You do not need to add it yourself; it is a new transitive package. Hosts that pre-generate code with `TypeLoadMode.Static` do not use it at runtime.
+  - **Service location is no longer allowed by default.** Your own Wolverine handlers that resolve services from the container directly need `opts.RestoreV5Defaults()` or an explicit service-location policy. RCommon's handler bridge is unaffected.
+  - **Newtonsoft.Json serialization moved to the `WolverineFx.Newtonsoft` package.** Add it if you configure Newtonsoft on your Wolverine host.
+- **`RCommon.Authorization.Web` requires Swashbuckle.AspNetCore 11 (Microsoft.OpenApi 3).** The operation filters are built against the OpenAPI 3 object model, so an application on Swashbuckle 10 or earlier (Microsoft.OpenApi 2.x) cannot use them. Upgrade Swashbuckle to the same major. The temporary `Microsoft.OpenApi` 2.7.5 version pin that 3.2.x carried for CVE-2026-49451 is removed; delete any copy of that pin in your own project.
+- **AWSSDK.S3 4 (was 3.7.410.7; now 4.1.3)** in `RCommon.Amazon.S3Objects`. No RCommon signature changed. If your application also uses AWSSDK.S3 types directly alongside the client RCommon registers, it must move to AWSSDK.S3 4: response properties are now nullable (for example `IsTruncated` is `bool?`). When you set `ServiceUrl` (MinIO, LocalStack or another S3-compatible store), the builder now sets request and response checksums to `WHEN_REQUIRED`, because SDK 4 sends and validates checksums by default and many S3-compatible stores reject them. Without a `ServiceUrl` (real AWS) the SDK defaults are untouched. See [Amazon S3](../blob-storage/s3.mdx).
+- **S3 object metadata keys are returned without the `x-amz-meta-` prefix.** See Fixed below; code that worked around the old behavior by reading prefixed keys must read the plain key instead.
+
+**Fixed**
+
+- **`IBlobStorageService.GetPropertiesAsync` on S3 returned metadata keys with the SDK's `x-amz-meta-` header prefix**, so a value uploaded as `env` was read back as `x-amz-meta-env`. Keys now round-trip as you set them, in `UploadAsync`, `SetMetadataAsync` and `GetPropertiesAsync` alike.
+- **`AuthorizeCheckOperationFilter` emitted an empty security requirement.** The OAuth2 requirement was created without a host document, so OpenAPI.NET serialized it as `{ }` and Swagger UI showed no OAuth requirement or scopes on protected operations. The filter now binds the requirement to the operation's document and the `oauth2` requirement and its scopes appear in the generated document. The 401 and 403 responses were never affected. If you wrote the same unbound `OpenApiSecuritySchemeReference` pattern in your own filters, pass the document (`context.Document`, or the document supplied to the `AddSecurityRequirement` callback).
+
+**Added**
+
+- **.NET 11 support.** All packages ship `net11.0` assets and the full unit and integration suites run on both `net10.0` and `net11.0`. WolverineFx 6.66.1 ships no `net11.0` build of its own, but it runs on net11.0 with EF Core 11 and Npgsql 11; the coordination tests that were skipped on net11.0 now run and pass.
+
+**Changed**
+
+- **Dependencies refreshed to current stable:** Azure.Storage.Blobs 12.30.2, Dapper 2.1.100, Dommel 3.5.3, Finbuckle.MultiTenant 10.2.0, FluentValidation 12.2.0, linq2db.Extensions 6.6.0, MassTransit and MassTransit.EntityFrameworkCore 8.5.12, Stateless 5.21.0, and MinVer 8.0.0 (build-time only). The legacy `Microsoft.AspNetCore.Mvc.Core` 2.3.x reference is gone; no ASP.NET Core 2.x package remains in the dependency graph, and `RCommon.Web` uses the ASP.NET Core shared framework.
+- **Test and CI tooling (contributors only, nothing ships to consumers):** tests moved to xunit v3 on Microsoft.Testing.Platform and AwesomeAssertions 9. `dotnet test` now uses `--solution` and `--project`, the integration filter is `--filter-not-trait "Category=Integration"`, and coverage uses `coverlet.mtp` with `--coverlet`. CI builds and tests on SDK 10 and SDK 11, and Azurite is pinned to a release tag.
+
+**Held back deliberately**
+
+These were not upgraded because the newer major leaves a permissive license. RCommon is Apache-2.0 and does not pull commercial or reciprocal code into your dependency graph.
+
+- **MassTransit stays on 8.5.12** (Apache-2.0). MassTransit 9.x is under the Massient commercial license.
+- **MediatR stays in `[12.5.0,13.0.0)`.** 12.5.0 is the last Apache-2.0 release; 13.0.0 and later are RPL-1.5 or a commercial license.
+- **The LocalStack image used by integration tests stays on tag `3`.** Newer tags are reported to require an auth token. Not exercised in production code.
+
 ### 3.2.1
 
 Outbox DI-registration hardening and documentation accuracy. This is a behavior-only bug-fix release — no public API changes; upgrading from 3.2.0 requires no code changes.
