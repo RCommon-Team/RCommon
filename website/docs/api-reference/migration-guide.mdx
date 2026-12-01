@@ -179,6 +179,20 @@ Two limitations ship with 3.2.0, each with a supported workaround — see [Known
 - **Processor and combined hosts now persist durable events.** If you had split producer and processor and found a host that ran the poller and also committed domain entities was losing events (or threw "unable to resolve `InMemoryEntityEventTracker`"), that is fixed; outbox routing now lives in the shared core that `AddOutboxProducer` and `AddOutboxProcessor` both call.
 - **Review multi-datastore transaction boundaries.** A single unit of work must not write to more than one datastore — that promotes to a distributed transaction and fails loud (e.g. Postgres `55000: prepared transactions are disabled`). Split a multi-datastore operation into a unit of work per datastore; each commits locally and atomically with its own outbox row, and cross-datastore delivery is eventual via the poller. See the ["One transaction per datastore" note](../event-handling/recipes.mdx#multiple-datastores).
 
+## Upgrading to 3.3.0 (Platform Refresh)
+
+3.3.0 removes .NET 8 and .NET 9, adds .NET 11, and moves several dependencies to new majors. RCommon's own public API is unchanged, so there is no RCommon code to rewrite, but your project must meet the new platform requirements. See the [3.3.0 changelog](./changelog.mdx#330) for the full list.
+
+**If you target .NET 8 or .NET 9:** stay on RCommon 3.2.x. 3.3.0 packages have no `net8.0` or `net9.0` assets and restore fails with NU1202. Both runtimes are out of support.
+
+**If you target .NET 10 or .NET 11:**
+
+1. **Raise Microsoft package pins.** On `net10.0`, Microsoft.Extensions.\*, EF Core and ASP.NET Core packages must be 10.0.15 or later; on `net11.0`, 11.0.0 or later. Otherwise restore reports NU1605.
+2. **Wolverine users:** if you reference WolverineFx directly, move it to 6.x. You do not need to add `WolverineFx.RuntimeCompilation`; `RCommon.Wolverine` brings it. If your own handlers resolve services from the container directly, call `opts.RestoreV5Defaults()` or set an explicit service-location policy. If you configure Newtonsoft.Json on the Wolverine host, add `WolverineFx.Newtonsoft`.
+3. **`RCommon.Authorization.Web` users:** upgrade Swashbuckle.AspNetCore to 11 (Microsoft.OpenApi 3). Remove any `Microsoft.OpenApi` 2.x version pin you added for CVE-2026-49451. In your own Swagger filters, construct `OpenApiSecuritySchemeReference` with the document (`context.Document`, or the document passed to the `AddSecurityRequirement` callback), otherwise the requirement serializes as `{ }`.
+4. **Amazon S3 users:** if you use AWSSDK.S3 types directly, move to AWSSDK.S3 4 and handle its nullable response properties. If you set `ServiceUrl` for MinIO, LocalStack or a similar store, no action is needed; RCommon now disables the SDK 4 default checksums for it. If you read S3 metadata keys with an `x-amz-meta-` prefix from `GetPropertiesAsync`, read the plain key instead.
+5. **Held packages:** if you rely on MassTransit or MediatR through RCommon, nothing changes. RCommon stays on MassTransit 8.5.x and MediatR 12.5.x so that it does not bring a commercial license into your graph, and its adapters are built and tested against those ranges only.
+
 ## Breaking Change Patterns
 
 The following sections describe the categories of breaking changes that appear in major RCommon releases and how to address them.
