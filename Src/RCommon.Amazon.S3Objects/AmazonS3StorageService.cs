@@ -10,6 +10,8 @@ namespace RCommon.Amazon.S3Objects;
 /// </summary>
 public class AmazonS3StorageService : IBlobStorageService
 {
+    private const string MetadataHeaderPrefix = "x-amz-meta-";
+
     private readonly IAmazonS3 _client;
 
     public AmazonS3StorageService(IAmazonS3 client)
@@ -131,7 +133,11 @@ public class AmazonS3StorageService : IBlobStorageService
         var metadata = new Dictionary<string, string>();
         foreach (var key in response.Metadata.Keys)
         {
-            metadata[key] = response.Metadata[key];
+            // The SDK exposes user metadata keys with the x-amz-meta- header prefix; callers set them without it.
+            var name = key.StartsWith(MetadataHeaderPrefix, StringComparison.OrdinalIgnoreCase)
+                ? key[MetadataHeaderPrefix.Length..]
+                : key;
+            metadata[name] = response.Metadata[key];
         }
 
         return new BlobProperties
